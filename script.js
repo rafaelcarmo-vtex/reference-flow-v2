@@ -102,6 +102,18 @@
     renderPager();
   });
 
+  // ---- inline tabs (e.g. "Cenários possíveis" slide) ----
+  document.querySelectorAll('.scenario-tabs').forEach(tabs=>{
+    const btns   = Array.from(tabs.querySelectorAll('.scenario-tabs__btn'));
+    const panels = Array.from(tabs.querySelectorAll('.scenario-panel'));
+    function renderTabs(i){
+      btns.forEach((b,n)=>b.classList.toggle('is-active', n===i));
+      panels.forEach((p,n)=>p.classList.toggle('is-active', n===i));
+    }
+    btns.forEach((b,n)=>b.addEventListener('click', e=>{ e.stopPropagation(); renderTabs(n); }));
+    renderTabs(0);
+  });
+
   // ---- deep-link via #hash (e.g. #4) ----
   const fromHash = parseInt(location.hash.replace('#',''),10);
   show(Number.isFinite(fromHash) ? fromHash-1 : 0);
